@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع أرض البيضاء - الشطية</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f3f6fb;
+      color:#222;
+    }header{
+  background:linear-gradient(90deg,#0f2c59,#2a6fdb);
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  background:white;
+  padding:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav a{
+  text-decoration:none;
+  color:#2a6fdb;
+  font-weight:bold;
+}
+
+.hero{
+  margin:20px;
+  padding:50px 20px;
+  text-align:center;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(90deg,#2a6fdb,#00b4d8);
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#2a6fdb;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.post{
+  background:#eef4ff;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+footer{
+  text-align:center;
+  background:#111;
+  color:white;
+  padding:15px;
+  margin-top:30px;
+}
+
+#adminPanel{
+  display:none;
+}
+
+  </style>
+</head>
+<body><header>
+  <h1>موقع أرض البيضاء - سفكتور</h1>
+  <p>بلدية الشطية - ولاية الشلف</p>
+</header><nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#about">عن المنطقة</a>
+  <a href="#news">الأخبار</a>
+  <a href="#admin">الإدارة</a>
+</nav><div class="hero" id="home">
+  <h2>موقع رسمي للحي</h2>
+  <p>نشر الأخبار والمشاريع الخاصة بالمنطقة</p>
+</div><div class="container">  <div class="card" id="about">
+    <h2>عن الحي</h2>
+    <p>أرض البيضاء - سفكتور - حي صابيح، تابع لبلدية الشطية ولاية الشلف.</p>
+  </div>  <div class="card" id="news">
+    <h2>الأخبار والمشاريع</h2>
+    <div id="posts"></div>
+  </div>  <div class="card" id="admin">
+    <h2>لوحة الإدارة</h2>
+    <button onclick="login()">دخول المسؤول</button><div id="adminPanel">
+  <input type="text" id="title" placeholder="عنوان الخبر أو المشروع" />
+  <textarea id="content" placeholder="تفاصيل الخبر..."></textarea>
+  <button onclick="addPost()">نشر</button>
+</div>
+
+  </div></div><footer>
+  © 2026 أرض البيضاء - الشطية - الشلف
+</footer><script>
+  let posts = JSON.parse(localStorage.getItem('posts')) || [];
+
+  function renderPosts(){
+    let container=document.getElementById('posts');
+    container.innerHTML='';
+    posts.forEach(p=>{
+      container.innerHTML+=`
+        <div class='post'>
+          <h3>${p.title}</h3>
+          <p>${p.content}</p>
+        </div>
+      `;
+    });
+  }
+
+  function addPost(){
+    let title=document.getElementById('title').value;
+    let content=document.getElementById('content').value;
+
+    if(title && content){
+      posts.unshift({title,content});
+      localStorage.setItem('posts',JSON.stringify(posts));
+      renderPosts();
+      document.getElementById('title').value='';
+      document.getElementById('content').value='';
+    }
+  }
+
+  function login(){
+    let pass=prompt('أدخل كلمة مرور المسؤول:');
+    if(pass==='1234'){
+      document.getElementById('adminPanel').style.display='block';
+      alert('تم الدخول بنجاح');
+    } else {
+      alert('كلمة المرور خاطئة');
+    }
+  }
+
+  renderPosts();
+</script></body>
+</html>
